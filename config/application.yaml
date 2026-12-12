@@ -64,9 +64,13 @@ adfs:
       type: adblock
       dialect: ubo
 
+    # jiekouAD 是完整的 AdGuard 过滤器，含 314 条元素隐藏规则
+    # （如 zhihu.com##.xxx、bilibili.com#@#[class^="footer-ad"]）。
+    # 必须标 adblock：若按 dns 解析，## 前的域名会被截成精确域名规则，
+    # 导致 zhihu / baidu / bilibili / qq / 163 / youtube 等站点被整站误杀。
     - name: jiekouAD
       path: https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt
-      type: dns
+      type: adblock
       dialect: adguard
 
     # ===== DNS 清单 =====
@@ -85,6 +89,34 @@ adfs:
       type: dns
       dialect: adguard
 
+    # ===== 厂商原生追踪（HaGeZi native，按设备品牌拆分）=====
+    # 均为纯 ||域名^ 清单，无修饰符、无例外，按 dns 解析最省损耗。
+    # 若设备不是对应品牌可整段删除，不影响其他规则。
+    - name: HaGeZi native.xiaomi
+      path: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.xiaomi.txt
+      type: dns
+      dialect: adguard
+
+    - name: HaGeZi native.huawei
+      path: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.huawei.txt
+      type: dns
+      dialect: adguard
+
+    - name: HaGeZi native.vivo
+      path: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.vivo.txt
+      type: dns
+      dialect: adguard
+
+    - name: HaGeZi native.samsung
+      path: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt
+      type: dns
+      dialect: adguard
+
+    - name: HaGeZi native.apple
+      path: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt
+      type: dns
+      dialect: adguard
+
     # ===== hosts 清单 =====
     - name: StevenBlack hosts
       path: https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
@@ -95,16 +127,13 @@ adfs:
       type: hosts
 
     # ===== 本仓库手工维护的补充规则 =====
-    # 注意：不同语法必须分文件声明，混在一起会导致规则被静默丢弃。
-    # 且不得放在输出目录 rule/ 内，否则配置校验会报错。
-    - name: 本仓库私有规则（adblock）
-      path: inputs/private-adblock.txt
+    # 统一为 adblock 语法（||域名^），hosts/dnsmasq/clash/sing-box 由生成器自动转换，
+    # 因此无需再单独维护一份 hosts 文件，避免同一域名重复书写。
+    # 注意：不得放在输出目录 rule/ 内，否则配置校验会报错。
+    - name: 本仓库私有规则
+      path: inputs/private.txt
       type: adblock
       dialect: ubo
-
-    - name: 本仓库私有规则（hosts）
-      path: inputs/private-hosts.txt
-      type: hosts
 
   output:
     # 通用过滤器：uBlock Origin / AdGuard / AdBlock Plus

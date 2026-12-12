@@ -1,101 +1,120 @@
 [AdBlock List]
 ! Title: private.txt
-! Last Modified: 2026-11-20 00:00:00
 ! Homepage: https://github.com/olkiolki/adblock_list
-! Description: 自用补充规则, 完全主观, 不定期更新.
-#-------------白名单---------------
-#个推
-@@||sdk.open.talk.gepush.com^
-#公共CDN
+! Description: 本仓库手工维护的补充规则。
+! 统一使用 ||域名^ 形式：一条规则同时覆盖该域名及其全部子域，
+! 并在生成 hosts / dnsmasq / clash / sing-box 时自动转换为对应格式。
+
+# ============ 白名单（@@ 优先于任何拦截规则）============
 @@||bootcdn.net^
-#----------------黑名单-----------------
-||log.uu.163.com^
-||ksmobile.com^
-#MIUI浏览器搜索联想(会屏蔽广告和正常联想词)
-||exp.sug.browser.miui.com^
-#-----------------待定------------------
-#未知来源 广告/日志
-||toblog.ctobsnssdk.com^
-#-----------------Web------------------
-appinn.com##.featured-section
-appinn.com###sidebar.wp-block-image, .size-full
-appinn.com###latest-posts .latestPost:nth-child(-n+3)
-# 杀死小米 v1.0.3: exact hostnames only.
-0.0.0.0 flash.sec.miui.com
-::1 flash.sec.miui.com
-0.0.0.0 api.sec.miui.com
-::1 api.sec.miui.com
-0.0.0.0 virus-engine.sec.miui.com
-::1 virus-engine.sec.miui.com
-0.0.0.0 fraud-detection.engine.miui.com
-::1 fraud-detection.engine.miui.com
-0.0.0.0 detection-aigc.engine.miui.com
-::1 detection-aigc.engine.miui.com
-0.0.0.0 dm.wo.com.cn
-::1 dm.wo.com.cn
-0.0.0.0 tracking.miui.com
-::1 tracking.miui.com
-0.0.0.0 data.sec.miui.com
-::1 data.sec.miui.com
-0.0.0.0 eps.caict.ac.cn
-::1 eps.caict.ac.cn
-0.0.0.0 gateway-papa.cloud.weizhi.com
-::1 gateway-papa.cloud.weizhi.com
-0.0.0.0 api.ad.xiaomi.com
-::1 api.ad.xiaomi.com
-0.0.0.0 srv.sec.miui.com
-::1 srv.sec.miui.com
-0.0.0.0 om.tracking.miui.com
-::1 om.tracking.miui.com
-0.0.0.0 zzhc.vnet.cn
-::1 zzhc.vnet.cn
-0.0.0.0 typdm.tydevice.com
-::1 typdm.tydevice.com
-0.0.0.0 framework.sec.miui.com
-::1 framework.sec.miui.com
-0.0.0.0 tracking.india.miui.com
-::1 tracking.india.miui.com
-0.0.0.0 tracking.rus.miui.com
-::1 tracking.rus.miui.com
-0.0.0.0 tracking.eu.miui.com
-::1 tracking.eu.miui.com
-0.0.0.0 tracking.intl.miui.com
-::1 tracking.intl.miui.com
-0.0.0.0 pn-tracking-bak.onetrack.mi.com
-::1 pn-tracking-bak.onetrack.mi.com
+@@||sdk.open.talk.gepush.com^
+
+# ============ 运营商 DM / 设备注册（上报串号、卡号、位置） ============
 ||dm.wo.com.cn^
-||fraud-detection.engine.miui.com^
-||flash.sec.miui.com^
-||virus-engine.sec.miui.com^
-||data.sec.miui.com^
-||adv.sec.miui.com^
-||xlmc.sec.miui.com^
-||etl.xlmc.sec.miui.com^
-||mazu.sec.miui.com^
-||security.browser.miui.com^
-||cse.avlyun.sec.miui.com^
-||ixav-cse.avlyun.com^
-||logupdate.avlyun.sec.miui.com^
-# ---- Group B: ads / analytics / statistics (verify with query log) ----
-||sec-cdn.open.mistat.xiaomi.com^
-||data.mistat.xiaomi.com^
-||tracking.miui.com^
-||tracking.intl.miui.com^
+||eps.caict.ac.cn^
+||fxltsbl.com^
+||gateway-papa.cloud.weizhi.com^
+||pn-tracking-bak.onetrack.mi.com^
+||typdm.tydevice.com^
+||zzhc.vnet.cn^
+
+# ============ 小米 / MIUI 系统组件与遥测 ============
+||a.union.mi.com^
+||a.union.xiaomi.com^
 ||ad.mi.com^
 ||ad.miui.com^
 ||ad.xiaomi.com^
-||api.ads.xiaomi.com^
-||a.union.mi.com^
-||a.union.xiaomi.com^
 ||adv.l7.34.sec.miui.com^
+||adv.sec.miui.com^
+||api.ad.xiaomi.com^
+||api.ads.xiaomi.com^
+||api.sec.miui.com^
+||bugreport.pt.xiaomi.com^
+||bugreport.xiaomi.net^
+||cse.avlyun.sec.miui.com^
+||data.mistat.xiaomi.com^
+||data.sec.miui.com^
+||detection-aigc.engine.miui.com^
+||etl.xlmc.sec.miui.com^
+||event-log.cnbj1.mi-fds.com^
+||events.miui.com^
+||exp.sug.browser.miui.com^
+||flash.sec.miui.com^
+||framework.sec.miui.com^
+||fraud-detection.engine.miui.com^
+||ixav-cse.avlyun.com^
+||log.pt.xiaomi.com^
+||logs.n.xiaomi.com^
+||logupdate.avlyun.sec.miui.com^
+||mazu.sec.miui.com^
+||mistat.xiaomi.com^
+||mon.n.xiaomi.com^
+||mqs-log.miui.com^
+||om.tracking.miui.com^
+||report.n.xiaomi.com^
+||sec-cdn.open.mistat.xiaomi.com^
+||security.browser.miui.com^
+||srv.sec.miui.com^
 ||stat.miui.com^
 ||stat.xiaomi.com^
-||mistat.xiaomi.com^
-||mqs-log.miui.com^
-||events.miui.com^
-||logs.n.xiaomi.com^
-||mon.n.xiaomi.com^
-||report.n.xiaomi.com^
-||bugreport.xiaomi.net^
-||bugreport.pt.xiaomi.com^
-||log.pt.xiaomi.com^
+||tracking.eu.miui.com^
+||tracking.india.miui.com^
+||tracking.intl.miui.com^
+||tracking.miui.com^
+||tracking.rus.miui.com^
+||virus-engine.sec.miui.com^
+||xlmc.sec.miui.com^
+
+# ============ YY 广告与统计 ============
+||ab.yy.com^
+||admin.clientad.yy.com^
+||api.3g.yy.com^
+||apipubless.yy.com^
+||ch.honor.yy.com^
+||checkin.yy.com^
+||clientad.bs2cdn.yy.com^
+||clientad.yy.com^
+||cm.honor.yy.com^
+||comdl.yy.com^
+||comdl2.yy.com^
+||comfrontdl.yy.com^
+||comfrontdl2.yy.com^
+||control.mini.pay.yy.com^
+||downhdlogo.yy.com^
+||download.sj.yy.com^
+||ext.yyembed.yy.com^
+||gamehonor.yy.com^
+||gamesz.yy.com^
+||gate.yyembed.yy.com^
+||img.game.dwstatic.com^
+||lii.yyembed.yy.com^
+||live.yyembed.yy.com^
+||metrics.yy.com^
+||mlog.bigda.com^
+||newreddot.yy.com^
+||news.game.yy.com^
+||panel-show.yy.com^
+||pcyy.yy.com^
+||pm.honor.yy.com^
+||pn.honor.yy.com^
+||popup.yy.com^
+||res.cont.yy.com^
+||res.yy.com^
+||s1.yy.com^
+||stream-summary.yy.com^
+||sub.yy.com^
+||tab2.yyembed.yy.com^
+||ubiz.yy.com^
+||vipweb.bs2cdn.yy.com^
+||yuanyuansnapshot.bs2dl.yy.com^
+||yydl.yy.com^
+
+# ============ 其他遥测 / 日志 ============
+||ksmobile.com^
+||log.uu.163.com^
+||toblog.ctobsnssdk.com^
+
+# ============ 元素隐藏（仅对 adblock 类输出生效）============
+appinn.com##.featured-section
+appinn.com###sidebar.wp-block-image, .size-full
+appinn.com###latest-posts .latestPost:nth-child(-n+3)
